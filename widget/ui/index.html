@@ -1,0 +1,98 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Claude Monitor</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="root">
+    <!-- full-surface drag region; interactive chrome sits above it -->
+    <div id="drag-overlay" data-tauri-drag-region></div>
+
+    <div id="chrome" data-tauri-drag-region>
+      <div id="grip" title="Resize"></div>
+      <div class="bar-group" id="group-opacity" data-tauri-drag-region>
+        <span>👁</span><input type="range" id="opacity" min="30" max="100" value="100" title="Opacity" />
+      </div>
+      <button id="btn-swap" title="Swap sides">⇄</button>
+      <div class="bar-group" id="group-volume" data-tauri-drag-region>
+        <span>🔊</span><input type="range" id="volume" min="0" max="100" value="60" title="Ring volume" />
+      </div>
+      <button id="btn-close" title="Close">✕</button>
+    </div>
+
+    <div id="content">
+      <div id="flasks">
+        <div class="flask" id="flask-five">
+          <div class="drops"></div>
+          <svg viewBox="0 0 60 100" aria-hidden="true">
+            <defs>
+              <clipPath id="clip-five">
+                <path d="M24 4 L36 4 L36 38 L54 84 Q56 92 48 92 L12 92 Q4 92 6 84 L24 38 Z" />
+              </clipPath>
+            </defs>
+            <g clip-path="url(#clip-five)">
+              <g class="liquid-g">
+                <path class="wave" d="M-60 0 Q-52.5 -3 -45 0 T-30 0 T-15 0 T0 0 T15 0 T30 0 T45 0 T60 0 T75 0 T90 0 T105 0 T120 0 V120 H-60 Z" />
+              </g>
+            </g>
+            <path class="glass" d="M24 4 L36 4 L36 38 L54 84 Q56 92 48 92 L12 92 Q4 92 6 84 L24 38 Z" />
+          </svg>
+          <div class="pct">–</div>
+          <div class="flabel">session · 5h</div>
+          <div class="reset"></div>
+          <div class="countdown"></div>
+        </div>
+
+        <div class="flask" id="flask-seven">
+          <div class="drops"></div>
+          <svg viewBox="0 0 60 100" aria-hidden="true">
+            <defs>
+              <clipPath id="clip-seven">
+                <path d="M24 4 L36 4 L36 38 L54 84 Q56 92 48 92 L12 92 Q4 92 6 84 L24 38 Z" />
+              </clipPath>
+            </defs>
+            <g clip-path="url(#clip-seven)">
+              <g class="liquid-g">
+                <path class="wave" d="M-60 0 Q-52.5 -3 -45 0 T-30 0 T-15 0 T0 0 T15 0 T30 0 T45 0 T60 0 T75 0 T90 0 T105 0 T120 0 V120 H-60 Z" />
+              </g>
+            </g>
+            <path class="glass" d="M24 4 L36 4 L36 38 L54 84 Q56 92 48 92 L12 92 Q4 92 6 84 L24 38 Z" />
+          </svg>
+          <div class="pct">–</div>
+          <div class="flabel">week · 7d</div>
+          <div class="reset"></div>
+          <div class="countdown"></div>
+        </div>
+
+        <div class="flask" id="flask-fable">
+          <div class="drops"></div>
+          <svg viewBox="0 0 60 100" aria-hidden="true">
+            <defs>
+              <clipPath id="clip-fable">
+                <path d="M24 4 L36 4 L36 38 L54 84 Q56 92 48 92 L12 92 Q4 92 6 84 L24 38 Z" />
+              </clipPath>
+            </defs>
+            <g clip-path="url(#clip-fable)">
+              <g class="liquid-g">
+                <path class="wave" d="M-60 0 Q-52.5 -3 -45 0 T-30 0 T-15 0 T0 0 T15 0 T30 0 T45 0 T60 0 T75 0 T90 0 T105 0 T120 0 V120 H-60 Z" />
+              </g>
+            </g>
+            <path class="glass" d="M24 4 L36 4 L36 38 L54 84 Q56 92 48 92 L12 92 Q4 92 6 84 L24 38 Z" />
+          </svg>
+          <div class="pct">–</div>
+          <div class="flabel">fable · 7d</div>
+          <div class="reset"></div>
+          <div class="countdown"></div>
+        </div>
+      </div>
+
+      <div id="trackers">
+        <div id="placeholder">waiting for Claude…</div>
+      </div>
+    </div>
+  </div>
+  <script src="main.js"></script>
+</body>
+</html>

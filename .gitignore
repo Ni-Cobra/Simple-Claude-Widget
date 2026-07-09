@@ -1,0 +1,18 @@
+# Dependencies & build output
+node_modules/
+target/
+widget/src-tauri/gen/
+
+# OS cruft
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor / IDE
+.idea/
+.vscode/
+*.swp
+*~
+
+# Backups written by the installers (settings.json.bak-*)
+*.bak-*
